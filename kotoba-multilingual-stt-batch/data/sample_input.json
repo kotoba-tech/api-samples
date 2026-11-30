@@ -1,0 +1,41 @@
+{
+  "description": "Request for Kotoba Multilingual Speech-to-Text (STT) Batch: one InvokeEndpoint call per audio file",
+  "protocol": "SageMaker InvokeEndpoint (HTTPS)",
+  "endpoint_path": "/invocations",
+  "request": {
+    "_comment": "Body is multipart/form-data. ContentType must carry the boundary of the encoded body. Boolean fields are the strings 'true' / 'false'. Repeat the keywords field once per term.",
+    "ContentType": "multipart/form-data; boundary=BOUNDARY",
+    "Accept": "application/json",
+    "form_fields": [
+      {"name": "file", "filename": "sample_input.wav", "content_type": "audio/wav", "value": "AUDIO_FILE_BYTES"},
+      {"name": "file_format", "value": "other"},
+      {"name": "language", "value": "ja"},
+      {"name": "keywords", "value": "Kotoba"},
+      {"name": "keywords", "value": "音声認識"},
+      {"name": "kana", "value": "false"},
+      {"name": "with_timestamps", "value": "true"},
+      {"name": "diarization", "value": "false"}
+    ]
+  },
+  "form_field_specs": {
+    "file": "Required. WAV, FLAC, MP3 or Ogg; at most 8 channels and 192 kHz. With file_format=pcm_s16le_16, headerless 16 kHz mono 16-bit little-endian PCM.",
+    "file_format": "Optional. 'other' (default) or 'pcm_s16le_16'.",
+    "language": "Optional, default 'ja'. One of ja, en, ko, zh, es, zh-hk, zh-tw, auto (case-insensitive).",
+    "keywords": "Optional. One field per term; up to 1000 terms, each up to 64 characters. Blank terms are ignored.",
+    "kana": "Optional, default false. true transcribes person names in katakana.",
+    "with_timestamps": "Optional, default false. true adds start / end (seconds) to the items in words.",
+    "diarization": "Optional, default false. true adds speaker_id to the items in words. Audio of at most 120 s only."
+  },
+  "supported_languages": ["ja", "en", "ko", "zh", "es", "zh-hk", "zh-tw", "auto"],
+  "limits": {
+    "_comment": "A body over invoke_endpoint_max_body_bytes gets HTTP 413 from SageMaker (boto3: ClientError, error code 413, empty message). Split a recording that does not fit in one request into parts and send each part as its own request.",
+    "invoke_endpoint_max_body_bytes": 25000000,
+    "invoke_endpoint_max_processing_seconds": 60,
+    "max_diarization_audio_seconds": 120,
+    "max_keywords": 1000,
+    "max_keyword_characters": 64,
+    "max_channels": 8,
+    "max_sample_rate": 192000
+  },
+  "python_example": "import boto3, urllib3\nbody, content_type = urllib3.encode_multipart_formdata([\n    (\"file\", (\"sample_input.wav\", open(\"sample_input.wav\", \"rb\").read(), \"audio/wav\")),\n    (\"language\", \"ja\"),\n    (\"with_timestamps\", \"true\"),\n])\nresponse = boto3.client(\"sagemaker-runtime\").invoke_endpoint(\n    EndpointName=\"<ENDPOINT_NAME>\", ContentType=content_type, Accept=\"application/json\", Body=body\n)\nprint(response[\"Body\"].read().decode())"
+}
