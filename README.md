@@ -12,14 +12,17 @@ This repository contains sample notebooks and data files for Kotoba ML products 
 | [Japanese TTS (Text-to-Speech)](./japanese-streaming-tts/)                          | Real-time Japanese speech synthesis, billed per million bytes of text         | Limited   |
 | [Multilingual Speech-to-Text (STT) Streaming](./kotoba-multilingual-stt-streaming/) | Real-time speech transcription in eight languages via bidirectional streaming | Limited   |
 | [Korean Speech-to-Text (STT) Streaming](./kotoba-korean-stt-streaming/)             | Real-time Korean speech transcription via bidirectional streaming             | Limited   |
+| [Multilingual Speech-to-Text (STT) Batch](./kotoba-multilingual-stt-batch/)         | Transcription of recorded audio in seven languages, one file per request      | Limited   |
 
 ## Important Notice
 
-All Kotoba products use **SageMaker bidirectional streaming only**:
+All Kotoba products except Multilingual Speech-to-Text (STT) Batch use **SageMaker bidirectional streaming only**:
 
 - Standard `POST /invocations` is **NOT supported**
 - Batch transform jobs are **NOT supported**
 - Requires Python 3.12+ with `aws-sdk-python[sagemaker-runtime-http2]==0.13.1` and `smithy-http[awscrt]` (the sample notebooks use the 0.13 client API)
+
+Multilingual Speech-to-Text (STT) Batch uses **`InvokeEndpoint` (`POST /invocations`) only**: one audio file per request. Bidirectional streaming and batch transform jobs are not supported. See its [README](./kotoba-multilingual-stt-batch/README.md) for the limits.
 
 ## Quick Links
 
@@ -61,6 +64,13 @@ All Kotoba products use **SageMaker bidirectional streaming only**:
 - **Input Event Sample**: [sample_input.json](./kotoba-korean-stt-streaming/data/sample_input.json)
 - **Output Event Sample**: [sample_output.json](./kotoba-korean-stt-streaming/data/sample_output.json)
 
+### Multilingual Speech-to-Text (STT) Batch
+
+- **Protocol Reference**: [README.md](./kotoba-multilingual-stt-batch/README.md)
+- **Sample Notebook**: [kotoba-multilingual-stt-batch.ipynb](./kotoba-multilingual-stt-batch/kotoba-multilingual-stt-batch.ipynb)
+- **Input Sample**: [sample_input.json](./kotoba-multilingual-stt-batch/data/sample_input.json)
+- **Output Sample**: [sample_output.json](./kotoba-multilingual-stt-batch/data/sample_output.json)
+
 ## Getting Started
 
 1. Subscribe to the product on AWS Marketplace
@@ -71,4 +81,5 @@ All Kotoba products use **SageMaker bidirectional streaming only**:
 
 - AWS Account with SageMaker permissions
 - Python 3.12+
-- `aws-sdk-python[sagemaker-runtime-http2]==0.13.1` and `smithy-http[awscrt]`
+- `aws-sdk-python[sagemaker-runtime-http2]==0.13.1` and `smithy-http[awscrt]` for the streaming products
+- `boto3` for Multilingual Speech-to-Text (STT) Batch (`boto3[crt]` if you sign in with `aws login`)

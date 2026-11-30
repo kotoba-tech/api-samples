@@ -1,0 +1,76 @@
+{
+  "description": "Illustrative response bodies for Kotoba Multilingual Speech-to-Text (STT) Batch. Text and times are examples.",
+  "response": {
+    "_comment": "HTTP 200, application/json. Request: language=ja, with_timestamps=true, diarization=false. The text of the words items joined is equal to text. audio_duration_secs is the billed length.",
+    "language_code": "ja",
+    "language_probability": 1.0,
+    "text": "こんにちは、世界。",
+    "words": [
+      {"text": "こんにちは", "type": "word", "start": 0.24, "end": 0.88, "speaker_id": null},
+      {"text": "、", "type": "word", "start": 0.88, "end": 0.96, "speaker_id": null},
+      {"text": "世界", "type": "word", "start": 1.04, "end": 1.52, "speaker_id": null},
+      {"text": "。", "type": "word", "start": 1.52, "end": 1.6, "speaker_id": null}
+    ],
+    "audio_duration_secs": 2.0
+  },
+  "alt_responses": {
+    "plain": {
+      "_comment": "with_timestamps and diarization both false: words is empty.",
+      "language_code": "ja",
+      "language_probability": 1.0,
+      "text": "こんにちは、世界。",
+      "words": [],
+      "audio_duration_secs": 2.0
+    },
+    "diarization_without_timestamps": {
+      "_comment": "diarization=true, with_timestamps=false: items carry speaker_id (null where the model gave no speaker); start and end are null. Speaker ids are per request. language=en.",
+      "language_code": "en",
+      "language_probability": 1.0,
+      "text": "Hello there. Hi.",
+      "words": [
+        {"text": "Hello", "type": "word", "start": null, "end": null, "speaker_id": "speaker_1"},
+        {"text": " ", "type": "spacing", "start": null, "end": null, "speaker_id": null},
+        {"text": "there.", "type": "word", "start": null, "end": null, "speaker_id": "speaker_1"},
+        {"text": " ", "type": "spacing", "start": null, "end": null, "speaker_id": null},
+        {"text": "Hi.", "type": "word", "start": null, "end": null, "speaker_id": "speaker_2"}
+      ],
+      "audio_duration_secs": 3.0
+    },
+    "auto_language": {
+      "_comment": "language=auto: the model chooses the language and reports none.",
+      "language_code": "auto",
+      "language_probability": 0.0,
+      "text": "Hello, world.",
+      "words": [],
+      "audio_duration_secs": 2.0
+    }
+  },
+  "error_examples": {
+    "invalid_parameters": {
+      "_comment": "HTTP 400. SageMaker returns it as ModelError (HTTP 424) with OriginalStatusCode 400 and this body as OriginalMessage. param names the field; message says how to fix it.",
+      "error": {
+        "type": "invalid_request_error",
+        "code": "invalid_parameters",
+        "message": "diarization is only available for audio of at most 120 s.",
+        "param": "diarization"
+      }
+    },
+    "unsupported_language": {
+      "error": {
+        "type": "invalid_request_error",
+        "code": "invalid_parameters",
+        "message": "language is not supported; use one of ja, en, ko, zh, es, zh-hk, zh-tw, auto.",
+        "param": "language"
+      }
+    },
+    "worker_unavailable": {
+      "_comment": "HTTP 503: a server-side failure, or the instance is busy. Retry with backoff, or add instances.",
+      "error": {
+        "type": "server_error",
+        "code": "worker_unavailable",
+        "message": "worker_unavailable",
+        "param": null
+      }
+    }
+  }
+}
