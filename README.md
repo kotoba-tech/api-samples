@@ -7,12 +7,12 @@ This repository contains sample notebooks and data files for Kotoba ML products 
 | Product                                                                             | Description                                                                   | Status    |
 | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------- |
 | [STT (Speech-to-Text)](./stt/)                                                      | Real-time speech transcription via bidirectional streaming                    | Available |
-| [Japanese STT (Speech-to-Text)](./japanese-streaming-stt/)                          | Real-time Japanese speech transcription, billed per hour of audio             | Limited   |
+| [Japanese STT (Speech-to-Text)](./japanese-streaming-stt/)                          | Real-time Japanese speech transcription, billed per hour of audio             | Available |
 | [TTS (Text-to-Speech)](./tts/)                                                      | Real-time speech synthesis via bidirectional streaming                        | Available |
-| [Japanese TTS (Text-to-Speech)](./japanese-streaming-tts/)                          | Real-time Japanese speech synthesis, billed per million bytes of text         | Limited   |
-| [Multilingual Speech-to-Text (STT) Streaming](./kotoba-multilingual-stt-streaming/) | Real-time speech transcription in eight languages via bidirectional streaming | Limited   |
-| [Korean Speech-to-Text (STT) Streaming](./kotoba-korean-stt-streaming/)             | Real-time Korean speech transcription via bidirectional streaming             | Limited   |
-| [Multilingual Speech-to-Text (STT) Batch](./kotoba-multilingual-stt-batch/)         | Transcription of recorded audio in seven languages, one file per request      | Limited   |
+| [Japanese TTS (Text-to-Speech)](./japanese-streaming-tts/)                          | Real-time Japanese speech synthesis, billed per million bytes of text         | Available |
+| [Multilingual Speech-to-Text (STT) Streaming](./kotoba-multilingual-stt-streaming/) | Real-time speech transcription in eight languages via bidirectional streaming | Available |
+| [Korean Speech-to-Text (STT) Streaming](./kotoba-korean-stt-streaming/)             | Real-time Korean speech transcription via bidirectional streaming             | Available |
+| [Multilingual Speech-to-Text (STT) Batch](./kotoba-multilingual-stt-batch/)         | Transcription of recorded audio in seven languages, one file per request      | Available |
 
 ## Important Notice
 
