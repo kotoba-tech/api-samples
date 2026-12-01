@@ -105,7 +105,9 @@ a zero-length record (`start == end`).
 
 The records cover the whole response: once the final `audio.chunk`
 (`isFinal: true`) has arrived, the records received across all chunks
-concatenate to the full request `text`.
+concatenate to the full request `text`. Audio cut at the output length limit
+(`finish_reason: "length"`) is the exception: its records stop at the last
+confirmed span.
 
 For barge-in or partial-transcript UI, track the index *n* of the `audio.chunk`
 currently audible on the speaker, then concatenate `alignments[].text` from
@@ -175,7 +177,7 @@ response.create ─► response.created ─► audio.chunk* ─► response.done
                                   └──► response.done(cancelled)            # cancelled while active
                └─► response.queued ─► response.created ─► … ─► response.done
                                   └──► response.done(cancelled)            # cancelled while queued — NO response.created
-               └─► error(fatal:false, response_id)                        # rejected at submission (empty text, invalid voice_settings, duplicate id, queue full)
+               └─► error(fatal:false, response_id)                        # rejected at submission (empty text, invalid voice_settings, non-boolean with_timestamps, timestamps on text over 400 characters, duplicate id, queue full)
 ```
 
 A `text` past the model's input limit is refused after `response.created`:
@@ -247,7 +249,7 @@ Contains the event sequence that the server sends back:
 Additional server events:
 
 - `timeout` — Result timeout notification: the server produced no audio in time (non-fatal; session still alive)
-- `error` — Error notification. Carries **`fatal`** (`true` ⇒ the server is closing the connection, reconnect; `false` ⇒ the session continues, keep going) and, for errors tied to a specific `response.create` / `response.cancel`, the **`response_id`** it concerns (the client-supplied id, or `null` when none was provided). Errors with no `response_id` are session-scoped (e.g. malformed `open`, unsupported language); response-scoped non-fatal errors (empty text, invalid `voice_settings`, timestamps on text over 400 characters, duplicate id, queue full, or unknown cancel target) let you retry on the same connection.
+- `error` — Error notification. Carries **`fatal`** (`true` ⇒ the server is closing the connection, reconnect; `false` ⇒ the session continues, keep going) and, for errors tied to a specific `response.create` / `response.cancel`, the **`response_id`** it concerns (the client-supplied id, or `null` when none was provided). Errors with no `response_id` are session-scoped (e.g. malformed `open`, unsupported language); response-scoped non-fatal errors (empty text, invalid `voice_settings`, non-boolean `with_timestamps`, timestamps on text over 400 characters, duplicate id, queue full, or unknown cancel target) let you retry on the same connection.
 
 ### Response-scoped IDs
 
