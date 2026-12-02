@@ -1,0 +1,135 @@
+{
+  "description": "Example output event sequence for a Kotoba Speech-to-Speech Translation session (Japanese speech translated to English)",
+  "audio_info": {
+    "format": "pcm16",
+    "sample_rate": 16000,
+    "channels": 1,
+    "duration_ms": 2400
+  },
+  "output_audio": {
+    "format": "pcm16",
+    "encoding": "little-endian",
+    "sample_rate": 24000,
+    "channels": 1
+  },
+  "session_config": {
+    "input_audio_format": "pcm16",
+    "input_audio_sample_rate": 16000,
+    "input_audio_number_of_channels": 1,
+    "input_audio_transcription": {
+      "language": "ja",
+      "target_language": "en"
+    }
+  },
+  "events": [
+    {
+      "type": "voice_session.created",
+      "event_id": "3f2c9a7e5b1d4c8fa0e6b2d94c7a1e53-vc-1764140400000001"
+    },
+    {
+      "_comment": "Echo of the applied settings: the server may add fields not documented here; ignore unknown fields",
+      "type": "voice_session.updated",
+      "event_id": "3f2c9a7e5b1d4c8fa0e6b2d94c7a1e53-vu-1764140400412345",
+      "session": {
+        "input_audio_format": "pcm16",
+        "input_audio_sample_rate": 16000,
+        "input_audio_number_of_channels": 1,
+        "input_audio_transcription": {
+          "language": "ja",
+          "target_language": "en"
+        },
+        "object": "realtime.voice_session"
+      }
+    },
+    {
+      "_comment": "Sent once, on the first input_audio_buffer.append",
+      "type": "conversation.item.created",
+      "event_id": "3f2c9a7e5b1d4c8fa0e6b2d94c7a1e53-cc-1764140400501234"
+    },
+    {
+      "_comment": "Translated speech: base64 16-bit PCM, 24 kHz, mono. Audio arrives from the start, silent until the translation begins, so the output stays aligned in time with the input",
+      "type": "conversation.item.input_audio_transcription.audio.delta",
+      "item_id": "chunk_0000001",
+      "delta": "BASE64_ENCODED_PCM16_24KHZ_AUDIO_BYTES"
+    },
+    {
+      "_comment": "Text deltas are often empty, for example while the model waits for more speech",
+      "type": "conversation.item.input_audio_transcription.text.delta",
+      "item_id": "chunk_0000001",
+      "delta": ""
+    },
+    {
+      "type": "conversation.item.input_audio_transcription.audio.delta",
+      "item_id": "chunk_0000002",
+      "delta": "BASE64_ENCODED_PCM16_24KHZ_AUDIO_BYTES"
+    },
+    {
+      "_comment": "Translated text in target_language. item_id is the event_id of the append being processed when the delta was produced, not the chunk that holds the translated words",
+      "type": "conversation.item.input_audio_transcription.text.delta",
+      "item_id": "chunk_0000002",
+      "delta": "Hello,"
+    },
+    {
+      "_comment": "An append without event_id yields item_id null",
+      "type": "conversation.item.input_audio_transcription.audio.delta",
+      "item_id": null,
+      "delta": "BASE64_ENCODED_PCM16_24KHZ_AUDIO_BYTES"
+    },
+    {
+      "type": "conversation.item.input_audio_transcription.text.delta",
+      "item_id": null,
+      "delta": " thank you"
+    },
+    {
+      "_comment": "After input_audio_buffer.commit the server finishes the translation; these deltas mostly carry item_id null",
+      "type": "conversation.item.input_audio_transcription.audio.delta",
+      "item_id": null,
+      "delta": "BASE64_ENCODED_PCM16_24KHZ_AUDIO_BYTES"
+    },
+    {
+      "type": "conversation.item.input_audio_transcription.text.delta",
+      "item_id": null,
+      "delta": " for coming today."
+    },
+    {
+      "_comment": "The translation is finished. This is the last event; the server closes the stream about 5 seconds later",
+      "type": "input_audio_buffer.committed",
+      "event_id": "3f2c9a7e5b1d4c8fa0e6b2d94c7a1e53-ic-1764140405123456"
+    }
+  ],
+  "translated_text": "Hello, thank you for coming today.",
+  "error_examples": [
+    {
+      "_comment": "Error object (no type field): voice_session.update did not match its schema; the stream stays open",
+      "error": {
+        "type": "invalid_request_error",
+        "code": "failed_init",
+        "message": "failed_init",
+        "param": "session.input_audio_transcription.target_language"
+      }
+    },
+    {
+      "_comment": "Error object: unsupported language; the server closes the stream",
+      "error": {
+        "type": "invalid_request_error",
+        "code": "invalid_languages",
+        "message": "unsupported target language: 'fr'",
+        "param": "session.input_audio_transcription.target_language"
+      }
+    },
+    {
+      "_comment": "Error object: an event that is not valid JSON or has no type; that event is ignored",
+      "error": {
+        "type": "invalid_request_error",
+        "code": "invalid_json",
+        "message": "Invalid JSON",
+        "param": null
+      }
+    },
+    {
+      "_comment": "Error event: an append that cannot be decoded; that chunk is dropped and not billed, the session continues",
+      "type": "error",
+      "error": "Invalid audio data"
+    }
+  ]
+}
