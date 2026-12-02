@@ -1,0 +1,73 @@
+{
+  "description": "Input event sequence for Kotoba Speech-to-Speech Translation (Japanese speech translated to English)",
+  "protocol": "SageMaker Bidirectional Streaming (HTTP/2)",
+  "model_invocation_path": "v1/realtime_voice",
+  "events": [
+    {
+      "_comment": "Step 1: Configure the session once, after receiving voice_session.created",
+      "type": "voice_session.update",
+      "session": {
+        "input_audio_format": "pcm16",
+        "input_audio_sample_rate": 16000,
+        "input_audio_number_of_channels": 1,
+        "input_audio_transcription": {
+          "language": "ja",
+          "target_language": "en"
+        }
+      }
+    },
+    {
+      "_comment": "Step 2: Send audio chunks in real time after voice_session.updated (80 ms recommended). event_id is optional and comes back as the item_id of the deltas produced while this chunk is processed",
+      "event_id": "chunk_0000001",
+      "type": "input_audio_buffer.append",
+      "audio": "BASE64_ENCODED_PCM16_AUDIO_BYTES"
+    },
+    {
+      "_comment": "Step 2 (continued): Send more audio chunks",
+      "event_id": "chunk_0000002",
+      "type": "input_audio_buffer.append",
+      "audio": "BASE64_ENCODED_PCM16_AUDIO_BYTES"
+    },
+    {
+      "_comment": "Step 2 (continued): event_id can be omitted; the deltas then carry item_id null",
+      "type": "input_audio_buffer.append",
+      "audio": "BASE64_ENCODED_PCM16_AUDIO_BYTES"
+    },
+    {
+      "_comment": "Step 3: Signal the end of audio. The server finishes the translation, sends input_audio_buffer.committed and closes the stream about 5 seconds later",
+      "type": "input_audio_buffer.commit"
+    }
+  ],
+  "audio_format_specs": {
+    "pcm16": {
+      "description": "16-bit signed integer PCM",
+      "encoding": "little-endian",
+      "sample_rate": "any (input_audio_sample_rate, default 24000)",
+      "channels": "input_audio_number_of_channels, downmixed to mono",
+      "bytes_per_sample": 2
+    },
+    "float32": {
+      "description": "32-bit floating point PCM",
+      "encoding": "little-endian",
+      "range": "[-1.0, 1.0]",
+      "sample_rate": "any (input_audio_sample_rate, default 24000)",
+      "channels": "input_audio_number_of_channels, downmixed to mono",
+      "bytes_per_sample": 4
+    },
+    "twilio": {
+      "description": "G.711 mu-law (Twilio Media Streams payloads as-is)",
+      "sample_rate": 8000,
+      "bytes_per_sample": 1
+    }
+  },
+  "supported_languages": [
+    "ja",
+    "en",
+    "ko",
+    "zh"
+  ],
+  "chunk_guidelines": {
+    "recommended_chunk_ms": 80,
+    "note": "Send chunks in real time; larger chunks add latency. Each chunk must hold whole samples for every channel."
+  }
+}

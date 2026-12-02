@@ -4,16 +4,17 @@ This repository contains sample notebooks and data files for Kotoba ML products 
 
 ## Products
 
-| Product                                                                             | Description                                                                   | Status    |
-| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------- |
-| [STT (Speech-to-Text)](./stt/)                                                      | Real-time speech transcription via bidirectional streaming                    | Available |
-| [Japanese STT (Speech-to-Text)](./japanese-streaming-stt/)                          | Real-time Japanese speech transcription, billed per hour of audio             | Available |
-| [TTS (Text-to-Speech)](./tts/)                                                      | Real-time speech synthesis via bidirectional streaming                        | Available |
-| [Japanese TTS (Text-to-Speech)](./japanese-streaming-tts/)                          | Real-time Japanese speech synthesis, billed per million bytes of text         | Available |
-| [Korean TTS (Text-to-Speech)](./korean-streaming-tts/)                              | Real-time Korean speech synthesis, billed per million bytes of text           | Available |
-| [Multilingual Speech-to-Text (STT) Streaming](./kotoba-multilingual-stt-streaming/) | Real-time speech transcription in eight languages via bidirectional streaming | Available |
-| [Korean Speech-to-Text (STT) Streaming](./kotoba-korean-stt-streaming/)             | Real-time Korean speech transcription via bidirectional streaming             | Available |
-| [Multilingual Speech-to-Text (STT) Batch](./kotoba-multilingual-stt-batch/)         | Transcription of recorded audio in seven languages, one file per request      | Available |
+| Product                                                                             | Description                                                                     | Status    |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------- |
+| [STT (Speech-to-Text)](./stt/)                                                      | Real-time speech transcription via bidirectional streaming                      | Available |
+| [Japanese STT (Speech-to-Text)](./japanese-streaming-stt/)                          | Real-time Japanese speech transcription, billed per hour of audio               | Available |
+| [TTS (Text-to-Speech)](./tts/)                                                      | Real-time speech synthesis via bidirectional streaming                          | Available |
+| [Japanese TTS (Text-to-Speech)](./japanese-streaming-tts/)                          | Real-time Japanese speech synthesis, billed per million bytes of text           | Available |
+| [Korean TTS (Text-to-Speech)](./korean-streaming-tts/)                              | Real-time Korean speech synthesis, billed per million bytes of text             | Available |
+| [Multilingual Speech-to-Text (STT) Streaming](./kotoba-multilingual-stt-streaming/) | Real-time speech transcription in eight languages via bidirectional streaming   | Available |
+| [Korean Speech-to-Text (STT) Streaming](./kotoba-korean-stt-streaming/)             | Real-time Korean speech transcription via bidirectional streaming               | Available |
+| [Multilingual Speech-to-Text (STT) Batch](./kotoba-multilingual-stt-batch/)         | Transcription of recorded audio in seven languages, one file per request        | Available |
+| [STS (Speech-to-Speech Translation)](./sts/)                                        | Real-time speech translation to speech and text, billed by input audio duration | Limited   |
 
 ## Important Notice
 
@@ -77,6 +78,12 @@ Multilingual Speech-to-Text (STT) Batch uses **`InvokeEndpoint` (`POST /invocati
 - **Sample Notebook**: [kotoba-multilingual-stt-batch.ipynb](./kotoba-multilingual-stt-batch/kotoba-multilingual-stt-batch.ipynb)
 - **Input Sample**: [sample_input.json](./kotoba-multilingual-stt-batch/data/sample_input.json)
 - **Output Sample**: [sample_output.json](./kotoba-multilingual-stt-batch/data/sample_output.json)
+
+### STS (Speech-to-Speech Translation)
+
+- **Sample Notebook**: [kotoba-sts.ipynb](./sts/kotoba-sts.ipynb)
+- **Input Event Sample**: [sample_input.json](./sts/data/sample_input.json)
+- **Output Event Sample**: [sample_output.json](./sts/data/sample_output.json)
 
 ## Getting Started
 
