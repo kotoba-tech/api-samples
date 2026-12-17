@@ -19,10 +19,7 @@
             "verbatim": false
           }
         },
-        "turn_detection": {
-          "type": "server_vad",
-          "silence_duration_ms": 400
-        }
+        "turn_detection": false
       }
     },
     {
@@ -78,12 +75,16 @@
     "recommended_sample_rate": 24000
   },
   "turn_detection_options": {
-    "_comment": "session.turn_detection accepts either false or a server VAD config object",
+    "_comment": "session.turn_detection accepts false or a server_vad / semantic_vad config object",
     "disabled": false,
     "server_vad": {
       "type": "server_vad",
-      "silence_duration_ms": 400
+      "silence_duration_ms": 800
     },
-    "_notes": "With false there is no automatic turn detection — concatenate delta events and use input_audio_buffer.committed as the done signal. With server_vad the server emits a conversation.item.input_audio_transcription.completed event at each detected turn boundary. silence_duration_ms is the trailing silence (ms) that ends a turn; it defaults to 400 but should be tuned for your application and downstream pipeline."
+    "semantic_vad": {
+      "type": "semantic_vad",
+      "eagerness": "auto"
+    },
+    "_notes": "With false there is no automatic turn detection — concatenate delta events and use input_audio_buffer.committed as the done signal. With server_vad or semantic_vad the server emits a conversation.item.input_audio_transcription.completed event at each detected turn boundary. silence_duration_ms is the trailing silence (ms) that ends a turn; it defaults to 800. semantic_vad eagerness is low, medium, high or auto (same as medium). Both should be tuned for your application and downstream pipeline."
   }
 }
