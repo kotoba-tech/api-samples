@@ -239,7 +239,7 @@ The server reports problems with an `error` event. Most carry an `error` object;
 | `system_busy` | The session could not join the model after it was admitted. | The server closes the stream. Retry with backoff. |
 | `server_error` | An internal error, for example while transcribing the audio. | The server closes the stream. Start a new session. |
 
-When the endpoint is already serving its maximum number of sessions, the stream does not open: the connection is refused with HTTP 503 before `transcription_session.created`, with error code `system_busy` (at capacity) or `worker_unavailable` (the model is not ready). Retry with backoff, or add instances.
+When the endpoint is already serving its maximum number of sessions, or the model is not ready, the stream does not open: it ends with a SageMaker `ModelError` (HTTP 424) before `transcription_session.created`. Retry with backoff, or add instances.
 
 ## Limits and timeouts
 
