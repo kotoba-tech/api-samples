@@ -1,7 +1,6 @@
 {
-  "description": "Expected output event sequence for sample_input.wav transcription",
+  "description": "Expected output event sequence for the session in sample_input.json",
   "audio_info": {
-    "file": "sample_input.wav",
     "format": "pcm16",
     "sample_rate": 24000,
     "channels": 1
@@ -13,7 +12,7 @@
     "input_audio_transcription": {
       "language": "ja",
       "target_language": "ja",
-      "keywords": [],
+      "keywords": ["Kotoba", "音声認識"],
       "style_preference": {
         "human_name": "default",
         "verbatim": false
@@ -37,8 +36,7 @@
         "input_audio_transcription": {
           "language": "ja",
           "target_language": "ja",
-          "keywords": [],
-          "kana": false,
+          "keywords": ["Kotoba", "音声認識"],
           "style_preference": {
             "human_name": "default",
             "verbatim": false
@@ -54,26 +52,30 @@
     {
       "type": "conversation.item.input_audio_transcription.delta",
       "item_id": "chunk_0000001",
-      "delta": "こんにちは"
+      "delta": "こんにちは",
+      "audio_processed_ms": 0
     },
     {
       "type": "conversation.item.input_audio_transcription.delta",
       "item_id": "chunk_0000002",
-      "delta": "。"
+      "delta": "。",
+      "audio_processed_ms": 80
     },
     {
       "type": "input_audio_buffer.committed",
-      "event_id": "sess_abc123-ic-1234567899"
+      "event_id": "sess_abc123-ic-1234567899",
+      "item_id": null,
+      "audio_processed_ms": 2400
     }
   ],
-  "full_transcript": "こんにちは、世界",
+  "full_transcript": "こんにちは。",
   "server_vad_events": {
-    "_comment": "Only when session.turn_detection is a server_vad config object. The server emits one conversation.item.input_audio_transcription.completed per detected turn, right after that turn's last delta.",
+    "_comment": "Only when session.turn_detection is a server_vad or semantic_vad config object. The server emits one conversation.item.input_audio_transcription.completed per detected turn, right after that turn's last delta.",
     "example": {
       "type": "conversation.item.input_audio_transcription.completed",
-      "item_id": "chunk_0000001",
+      "item_id": "6f1d2c3b-4a5e-4f60-8b7a-9c0d1e2f3a4b",
       "transcript": "こんにちは"
     },
-    "_notes": "item_id echoes the turn's append event_id (null when none was sent). Turn sensitivity is controlled by session.turn_detection.silence_duration_ms (default 400 ms), which should be tuned for your application and downstream pipeline."
+    "_notes": "item_id is a server-generated turn ID, shared by the turn's deltas and its completed event. Turn sensitivity is controlled by session.turn_detection.silence_duration_ms (default 800 ms) or eagerness, which should be tuned for your application and downstream pipeline."
   }
 }
