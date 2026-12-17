@@ -60,7 +60,7 @@
       "event_id": "sess_abc123-cc-1234567892"
     },
     {
-      "_comment": "An empty delta before the first turn starts has item_id null. audio_processed_ms trails the audio sent and can stay 0 until committed",
+      "_comment": "An empty delta before the first turn starts has item_id null. audio_processed_ms trails the audio sent",
       "type": "conversation.item.input_audio_transcription.delta",
       "item_id": null,
       "delta": "",
