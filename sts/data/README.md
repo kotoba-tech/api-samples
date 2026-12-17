@@ -210,7 +210,7 @@ The server reports problems in two shapes.
 | `failed_init` | The session could not join the model after `voice_session.update` was accepted. | The server closes the stream. Retry with backoff. |
 | `Internal server error` | An internal error. | Start a new session. |
 
-When the endpoint is already serving its maximum number of sessions, the stream does not open: the connection is refused with HTTP 503 before `voice_session.created`, with error code `system_busy` (at capacity) or `worker_unavailable` (the model is not ready). Retry with backoff, or add instances.
+When the endpoint is already serving its maximum number of sessions, or the model is not ready, the stream does not open: it ends with a SageMaker `ModelError` (HTTP 424) before `voice_session.created`. Retry with backoff, or add instances.
 
 ## Limits and timeouts
 
