@@ -1,7 +1,6 @@
 {
   "description": "Illustrative output event sequence for sample_input.json (semantic VAD on). Text, ids and times are examples.",
   "audio_info": {
-    "file": "sample_input.wav",
     "format": "pcm16",
     "sample_rate": 24000,
     "channels": 1
