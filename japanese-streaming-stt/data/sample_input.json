@@ -102,6 +102,11 @@
       "type": "semantic_vad",
       "eagerness": "auto"
     },
-    "_notes": "With false, concatenate delta events and use input_audio_buffer.committed as the done signal. server_vad ends a turn after silence_duration_ms (default 800) without new words. semantic_vad ends a turn soon after a finished sentence and waits longer through pauses inside one; eagerness is low, medium, high or auto (same as medium). Both emit conversation.item.input_audio_transcription.completed per turn. Tune for your application and downstream pipeline."
+    "semantic_vad_milliseconds": {
+      "type": "semantic_vad",
+      "silence_duration_ms": 900,
+      "incomplete_silence_duration_ms": 2000
+    },
+    "_notes": "With false, concatenate delta events and use input_audio_buffer.committed as the done signal. server_vad ends a turn after silence_duration_ms (default 800) without new words. semantic_vad ends a turn once the speaker pauses after a finished sentence and waits longer through pauses elsewhere; eagerness is low, medium, high or auto (same as medium), or set silence_duration_ms (after a sentence end, default 900) and incomplete_silence_duration_ms (elsewhere, default 2000) instead, not both. Both emit conversation.item.input_audio_transcription.completed per turn. Tune for your application and downstream pipeline."
   }
 }

@@ -95,6 +95,7 @@ The `session` object of `transcription_session.update`:
 | `input_audio_transcription.style_preference.verbatim` | boolean | `true` | `true` keeps fillers and restarts (えーと, あの) as spoken. `false` removes them for a clean transcript. |
 | `input_audio_transcription.timestamps` | boolean | `false` | `true` adds `start_ms` / `end_ms` to deltas and turns. See [Timestamps](#timestamps). |
 | `turn_detection` | `false` \| object | `false` | Turn detection. See [Turn detection](#turn-detection). |
+| `delay` | integer | `10` | Latency/accuracy trade-off in 80 ms steps (`10` is about 0.8 s). `5` returns text about 0.4 s sooner and keeps accuracy high. |
 
 Example:
 
@@ -151,7 +152,7 @@ To build the transcript:
 - **Without turn detection**, concatenate the `delta` values in order. `input_audio_buffer.committed` marks the end.
 - **With turn detection**, either show deltas live and replace them with each turn's `completed.transcript`, or use only the `completed` events. Deltas and their `completed` event share an `item_id`. An empty delta sent before a turn starts has `item_id: null`.
 
-`audio_processed_ms` is a position in the input audio, in milliseconds from the start of the session, before which the server no longer needs the audio. It trails the audio you have sent and can stay `0` until the end. On `committed` it equals the length of the audio you sent.
+`audio_processed_ms` is a position in the input audio that the server reports, in milliseconds from the start of the session. On `committed` it equals the length of the audio you sent.
 
 ## Turn detection
 
@@ -161,15 +162,16 @@ To build the transcript:
 | --- | --- |
 | `false` (default) | No turns and no `completed` events. |
 | `{"type": "server_vad", "silence_duration_ms": 800}` | A turn ends after `silence_duration_ms` of audio in which no new words come out. `silence_duration_ms` defaults to `800` when omitted or `null`; `0` ends a turn at the first silent 80 ms chunk. |
-| `{"type": "semantic_vad", "eagerness": "medium"}` | A turn ends soon after the speaker finishes a sentence, and waits longer through pauses inside a sentence. `eagerness` is `"low"`, `"medium"`, `"high"` or `"auto"` (default, same as `"medium"`). |
+| `{"type": "semantic_vad", "eagerness": "medium"}` | A turn ends once the speaker pauses in the input audio after a finished sentence, and waits longer through pauses elsewhere (after a comma, inside brackets, or with no sentence mark). `eagerness` is `"low"`, `"medium"`, `"high"` or `"auto"` (default, same as `"medium"`). |
+| `{"type": "semantic_vad", "silence_duration_ms": 900, "incomplete_silence_duration_ms": 2000}` | Sets the pauses in milliseconds instead of `eagerness`: `silence_duration_ms` after a finished sentence (default `900`) and `incomplete_silence_duration_ms` elsewhere (default `2000`, at least `silence_duration_ms`). Each is 0–5000; one left unset takes its default. Setting either together with `eagerness` is rejected with `invalid_parameters`. |
 
 Pauses that end a `semantic_vad` turn:
 
-| `eagerness` | After a finished sentence | Inside a sentence |
+| `eagerness` | After a finished sentence | Elsewhere |
 | --- | --- | --- |
-| `high` | 80 ms | 1,280 ms |
-| `medium` / `auto` | 80 ms | 2,400 ms |
-| `low` | 400 ms | 4,000 ms |
+| `high` | 700 ms | 2,000 ms |
+| `medium` / `auto` | 900 ms | 2,000 ms |
+| `low` | 1,200 ms | 2,000 ms |
 
 Tune these for your application and the pipeline the transcript feeds. Shorter values give faster turn-taking; longer values avoid splitting a turn on a natural pause. `input_audio_buffer.commit` ends any turn still open, and its `completed` event arrives before `input_audio_buffer.committed`.
 
